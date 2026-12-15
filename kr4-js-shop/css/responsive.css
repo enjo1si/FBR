@@ -1,0 +1,21 @@
+/* Mobile-first адаптация: карточки, формы, изображения и таблицы. */
+* { box-sizing: border-box; }
+img, picture { max-width: 100%; }
+img { display: block; height: auto; }
+body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; color: #222; }
+.page { width: min(100% - 2rem, 1100px); margin-inline: auto; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.site-nav a, button, .button { min-height: 44px; }
+.products-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.product-card { min-width: 0; padding: 1rem; border: 1px solid #bbb; border-radius: .5rem; }
+.order-form { display: grid; gap: 1rem; }
+.order-form label { display: grid; gap: .35rem; }
+.order-form input, .order-form select, .order-form textarea { width: 100%; max-width: 100%; min-height: 44px; padding: .65rem; font: inherit; }
+.order-form input[type=checkbox] { width: 1.25rem; min-height: 1.25rem; }
+.table-wrapper { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+table { width: 100%; min-width: 36rem; border-collapse: collapse; }
+th, td { padding: .75rem; border: 1px solid #bbb; text-align: left; }
+:focus-visible { outline: 3px solid #0057b8; outline-offset: 3px; }
+@media (min-width: 600px) { .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .order-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .order-form .wide { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
