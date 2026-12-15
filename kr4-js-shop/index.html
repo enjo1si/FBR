@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демонстрационная адаптивная страница проекта KR4.">
+  <title>KR4 — Учебный магазин</title>
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="page">
+    <a href="index.html">ShopProject</a>
+    <nav class="site-nav" aria-label="Основная навигация"><ul><li><a href="#product">Товар</a></li><li><a href="#details">Характеристики</a></li><li><a href="#contact">Заявка</a></li></ul></nav>
+  </header>
+  <main class="page">
+    <section id="product" aria-labelledby="product-title">
+      <h1 id="product-title">Кофемашина Barista Home</h1>
+      <div class="products-grid">
+        <article class="product-card">
+          <img src="images/coffee-machine-480.svg" srcset="images/coffee-machine-480.svg 480w, images/coffee-machine-960.svg 960w" sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 33vw" alt="Чёрная кофемашина Barista Home с чашкой на подставке" width="960" height="640" fetchpriority="high">
+          <p>Компактная кофемашина для дома.</p>
+          <p class="product-output"></p>
+          <button type="button" class="product-card__button" data-product="Кофемашина Barista Home">Заказать</button>
+        </article>
+      </div>
+      <p class="js-message" aria-live="polite"></p>
+    </section>
+    <section id="details" aria-labelledby="details-title">
+      <h2 id="details-title">Характеристики</h2>
+      <div class="table-wrapper" role="region" aria-label="Таблица характеристик товара" tabindex="0">
+        <table><caption>Кофемашина Barista Home</caption><tbody><tr><th scope="row">Мощность</th><td>1200 Вт</td></tr><tr><th scope="row">Цвет</th><td>Чёрный</td></tr><tr><th scope="row">Гарантия</th><td>1 год</td></tr></tbody></table>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Оставить заявку</h2>
+      <form class="order-form" id="order-form" novalidate>
+        <label>Имя<input name="name" autocomplete="name" required minlength="2"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label class="wide">Комментарий<textarea name="comment" rows="4"></textarea></label>
+        <label class="wide"><span><input type="checkbox" name="agreement" required> Согласен на обработку данных</span></label>
+        <button class="wide" type="submit">Отправить</button>
+      </form>
+      <p id="success-message" hidden>Форма успешно проверена.</p>
+    </section>
+  </main>
+  <footer class="page"><p>Учебная работа по адаптивной вёрстке, JavaScript и доступности.</p></footer>
+</body>
+</html>
